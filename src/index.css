@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Reset ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0608;
+  color: #e8d5b0;
+  font-family: 'Crimson Text', Georgia, serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Custom Scrollbar ───────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 76, 0.3);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 168, 76, 0.5);
+}
+
+/* ─── Focus styles ───────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid rgba(201, 168, 76, 0.6);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Textarea override ──────────────────────────────────── */
+textarea {
+  outline: none;
+  resize: none;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+}
+
+/* ─── Selection color ────────────────────────────────────── */
+::selection {
+  background: rgba(139, 0, 0, 0.4);
+  color: #e8d5b0;
+}
+
+/* ─── Utility: gold gradient border ─────────────────────── */
+.border-gold-gradient {
+  border-image: linear-gradient(
+    90deg,
+    transparent,
+    #8b0000,
+    #c9a84c,
+    #8b0000,
+    transparent
+  ) 1;
+}
+
+/* ─── Decorative HR ──────────────────────────────────────── */
+.hr-imperial {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #8b0000,
+    #c9a84c,
+    #8b0000,
+    transparent
+  );
+  border: none;
+}
+
+/* ─── Chinese character glow ─────────────────────────────── */
+.glyph-glow {
+  filter: drop-shadow(0 0 20px rgba(201, 168, 76, 0.4));
+}
+
+/* ─── Animations ─────────────────────────────────────────── */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceDot {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-8px); }
+}
+
+.animate-bounce-dot {
+  animation: bounceDot 1.2s ease-in-out infinite;
+}
+
+.animate-fade-slide-in {
+  animation: fadeSlideIn 0.3s ease-out forwards;
+}
